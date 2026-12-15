@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7020
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.managementconsultancyactivities.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7020")
+  (:iri-base "https://itonami.cloud/ns/management-consultancy-activities#")
+
+  (class :management-consultancy-activities/EngagementIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:management-consultancy-activities/DomainGovernedArtifact])
+    (:primary-key :management-consultancy-activities/entityId)
+    (:required [:management-consultancy-activities/entityId :management-consultancy-activities/organisationName :management-consultancy-activities/industryCode :management-consultancy-activities/engagementScope :management-consultancy-activities/submittedAt :management-consultancy-activities/isActive])
+    (:invariant "An EngagementIntake must transition through ConsultingPhase records in strict sequential order; no phase may be completed before its predece")
+    (:meaning "governor"))
+
+  (class :management-consultancy-activities/ProfessionalStandardsFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:management-consultancy-activities/DomainGovernedArtifact])
+    (:primary-key :management-consultancy-activities/entityId)
+    (:required [:management-consultancy-activities/entityId :management-consultancy-activities/standardReference :management-consultancy-activities/findingSummary :management-consultancy-activities/riskScore :management-consultancy-activities/assessedAt :management-consultancy-activities/isCompliant])
+    (:invariant "No DeliverableIssuance may be created for an EngagementIntake whose associated ConflictScreening record has isCleared set to false.")
+    (:meaning "invariant"))
+
+  (class :management-consultancy-activities/ConflictScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:management-consultancy-activities/DomainGovernedArtifact])
+    (:primary-key :management-consultancy-activities/entityId)
+    (:required [:management-consultancy-activities/entityId :management-consultancy-activities/screeningResult :management-consultancy-activities/conflictCount :management-consultancy-activities/screenedAt :management-consultancy-activities/isCleared])
+    (:invariant "Every EngagementIntake must have at least one ProfessionalStandardsFinding with isCompliant set to true before any phase transition is permi")
+    (:meaning "invariant"))
+
+  (class :management-consultancy-activities/DeliverableIssuance
+    (:extends [:kotoba/Resource])
+    (:implements [:management-consultancy-activities/DomainGovernedArtifact])
+    (:primary-key :management-consultancy-activities/entityId)
+    (:required [:management-consultancy-activities/entityId :management-consultancy-activities/deliverableType :management-consultancy-activities/title :management-consultancy-activities/issuedAt :management-consultancy-activities/versionNumber :management-consultancy-activities/isApproved])
+    (:invariant "GovernanceLedgerEntry records are append-only; once recordedAt is set, no property of the entry may be modified, ensuring data-sovereignty a")
+    (:meaning "invariant"))
+
+  (class :management-consultancy-activities/ConsultingPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:management-consultancy-activities/DomainGovernedArtifact])
+    (:primary-key :management-consultancy-activities/entityId)
+    (:required [:management-consultancy-activities/entityId :management-consultancy-activities/phaseName :management-consultancy-activities/phaseOrder :management-consultancy-activities/startedAt :management-consultancy-activities/completedAt :management-consultancy-activities/isCompleted])
+    (:invariant "ConsultingPhase records linked to a single EngagementIntake must have unique, contiguous phaseOrder values starting from 1, with no gaps or")
+    (:meaning "invariant"))
+
+  (class :management-consultancy-activities/GovernanceLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:management-consultancy-activities/DomainGovernedArtifact])
+    (:primary-key :management-consultancy-activities/entityId)
+    (:required [:management-consultancy-activities/entityId :management-consultancy-activities/eventType :management-consultancy-activities/actorIdentity :management-consultancy-activities/recordedAt :management-consultancy-activities/payloadHash :management-consultancy-activities/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a governance decision, state transition, or compliance event within the consultancy actor."))
+
+  (relation :management-consultancy-activities/engagementHasPhase
+    (:from :management-consultancy-activities/EngagementIntake)
+    (:to :management-consultancy-activities/ConsultingPhase)
+    (:foreign-key :management-consultancy-activities/entityId))
+
+  (relation :management-consultancy-activities/engagementHasStandardsFinding
+    (:from :management-consultancy-activities/EngagementIntake)
+    (:to :management-consultancy-activities/ProfessionalStandardsFinding)
+    (:foreign-key :management-consultancy-activities/entityId))
+
+  (relation :management-consultancy-activities/engagementHasConflictScreening
+    (:from :management-consultancy-activities/EngagementIntake)
+    (:to :management-consultancy-activities/ConflictScreening)
+    (:foreign-key :management-consultancy-activities/entityId))
+
+  (relation :management-consultancy-activities/engagementHasDeliverable
+    (:from :management-consultancy-activities/EngagementIntake)
+    (:to :management-consultancy-activities/DeliverableIssuance)
+    (:foreign-key :management-consultancy-activities/entityId))
+
+  (relation :management-consultancy-activities/phaseHasGovernanceEntry
+    (:from :management-consultancy-activities/ConsultingPhase)
+    (:to :management-consultancy-activities/GovernanceLedgerEntry)
+    (:foreign-key :management-consultancy-activities/entityId))
+
+  (action :management-consultancy-activities/submit-engagement-intake
+    (:target :management-consultancy-activities/EngagementIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new engagement intake record from a prospective actor organisation's request, validating industry code and initial scope."))
+
+  (action :management-consultancy-activities/perform-conflict-screening
+    (:target :management-consultancy-activities/ConflictScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a conflict-of-interest screening for an engagement, checking against existing engagements and stakeholder registries."))
+
+  (action :management-consultancy-activities/assess-professional-standards
+    (:target :management-consultancy-activities/ProfessionalStandardsFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a professional-standards compliance finding against an engagement, assigning a risk score and compliance determination."))
+
+  (action :management-consultancy-activities/issue-deliverable
+    (:target :management-consultancy-activities/DeliverableIssuance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a final deliverable for an engagement, requiring all prior phases to be completed and conflict screening to be cleared."))
+
+  (action :management-consultancy-activities/record-governance-entry
+    (:target :management-consultancy-activities/GovernanceLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry recording a governance decision or state transition within the consultancy actor."))
+
+  (action :management-consultancy-activities/complete-consulting-phase
+    (:target :management-consultancy-activities/ConsultingPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a consulting phase as completed, triggering validation that all required deliverables and findings are present."))
+
+)
