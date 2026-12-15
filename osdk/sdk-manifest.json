@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-702-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7020",
+  "ontologySha256": "8f1b851cb49b1f3d0634b4953d1c22a9231be896b107a7fea154e8836230524d",
+  "ontologyMetadataSha256": "f6b817978800542fb7cb0e2a87eb9c81f217048da281d56d1548e503ad6b2865",
+  "sdkTreeSha256": "a975262c5105fb254205278a3aec30c476602bf9974d6cab413a7a6093ab8c34",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f8c64802dabc14c2d48c2bf91404225839d77331ded2d1ab8f498c1e5c4b2e9c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0d792b9af6c3dd60dc890367067c32db319ddc513e41e9374ad7dc4427c03e0b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0764013896318323900583b1540e7dbe4f854b94338872b1d68d0e8883191d27"
+    },
+    {
+      "path": "sdk/ontology/actions/assessProfessionalStandards.ts",
+      "sha256": "64a76efaf5eb1ce88093af68194712b5b06dc35f6398941a29e36eab196f5c9c"
+    },
+    {
+      "path": "sdk/ontology/actions/completeConsultingPhase.ts",
+      "sha256": "07a023981fed994674d7464f5a5da75844dd623c2d989db58026208cb05ea7d2"
+    },
+    {
+      "path": "sdk/ontology/actions/issueDeliverable.ts",
+      "sha256": "bebc8103389bf5b79f688fd3bd61284c713ef0c14e5b2381e781b298ae0907bc"
+    },
+    {
+      "path": "sdk/ontology/actions/performConflictScreening.ts",
+      "sha256": "a94cd353b30fda21b8fb837b5df060d509a8ce9f892212d02dd527612e78d2d2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceEntry.ts",
+      "sha256": "eb3019cafac2250911ec7a1525cf45f452028de7760214bbe95d1e358085d807"
+    },
+    {
+      "path": "sdk/ontology/actions/submitEngagementIntake.ts",
+      "sha256": "47ede0721ef098cd1d69aed79b5bda8d0a5c2002b9bff6c730395827cb4355e0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7f6d247a2e899df6c2e8101a91177a3dc5c30bbe6139e246ea4736ba65d3475f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "388214f475ce3b90fc1714fc540d987221426aa1449ea173400d2c3a4a472e13"
+    },
+    {
+      "path": "sdk/ontology/objects/ConflictScreening.ts",
+      "sha256": "a598f5989abbf7965f8e20200d4056919d631500c827ce1a4d467ec2af28d927"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsultingPhase.ts",
+      "sha256": "51df375383479207868e48c00815287d18dfe0264f786be0810e934140d9cfb3"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliverableIssuance.ts",
+      "sha256": "e4a789917bb550d0b85fd6e668dd4465bb38605272393fa0f763b615916244f8"
+    },
+    {
+      "path": "sdk/ontology/objects/EngagementIntake.ts",
+      "sha256": "7718b569eb6c7b212f73aa48922c19b2f92895df145dc070f5f3d0c6a8ea195b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceLedgerEntry.ts",
+      "sha256": "283d5a1b3f7eb78e4b6729d5ae827787a71016d471e8907ede220f591069cf1a"
+    },
+    {
+      "path": "sdk/ontology/objects/ProfessionalStandardsFinding.ts",
+      "sha256": "4e74d70ffbdcde9cbdf64026f2c6109b8deb40b722bf82c2185b25f4698d648a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
