@@ -1,23 +1,16 @@
-export {
-  assessProfessionalStandards,
-  completeConsultingPhase,
-  issueDeliverable,
-  performConflictScreening,
-  recordGovernanceEntry,
-  submitEngagementIntake,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ConflictScreening,
-  ConsultingPhase,
-  DeliverableIssuance,
-  EngagementIntake,
-  GovernanceLedgerEntry,
-  ProfessionalStandardsFinding,
+  RepositoryAnchor,
+  Isic7020ConceptNode,
+  Isic7020CrosswalkEdge,
+  Isic7020Receipt,
+  Isic7020SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

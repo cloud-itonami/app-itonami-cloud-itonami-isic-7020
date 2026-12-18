@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EngagementIntake } from './EngagementIntake.js';
+import type { Isic7020SchemeEntry } from './Isic7020SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeliverableIssuance {
+export namespace Isic7020Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deliverableType'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'issuedAt'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'versionNumber';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly engagement: $SingleLinkAccessor<EngagementIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7020SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace DeliverableIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'DeliverableType'
-     */
-    readonly deliverableType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,21 +70,39 @@ export namespace DeliverableIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace DeliverableIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'VersionNumber'
+     *   display name: 'VerifiedAt'
      */
-    readonly versionNumber: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeliverableIssuance, DeliverableIssuance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7020Receipt, Isic7020Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliverableIssuance.Props = keyof DeliverableIssuance.Props,
-  > = $Osdk.Instance<DeliverableIssuance, OPTIONS, K>;
+    K extends keyof Isic7020Receipt.Props = keyof Isic7020Receipt.Props,
+  > = $Osdk.Instance<Isic7020Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliverableIssuance.Props = keyof DeliverableIssuance.Props,
+    K extends keyof Isic7020Receipt.Props = keyof Isic7020Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeliverableIssuance extends $ObjectTypeDefinition {
+export interface Isic7020Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeliverableIssuance';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7020Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeliverableIssuance.ObjectSet;
-    props: DeliverableIssuance.Props;
-    linksType: DeliverableIssuance.Links;
-    strictProps: DeliverableIssuance.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DeliverableIssuance';
-    description: 'Tracks the issuance of a final deliverable (report, recommendation, analysis) produced during a consultancy engagement.';
-    displayName: 'Deliverable Issuance';
+    objectSet: Isic7020Receipt.ObjectSet;
+    props: Isic7020Receipt.Props;
+    linksType: Isic7020Receipt.Links;
+    strictProps: Isic7020Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7020Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7020.';
+    displayName: 'ISIC-7020 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface DeliverableIssuance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagement: $ObjectMetadata.Link<EngagementIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7020SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface DeliverableIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliverableType'
-       */
-      deliverableType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +205,39 @@ export interface DeliverableIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'ReceiptId'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RepositoryAnchorId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface DeliverableIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VersionNumber'
+       *   display name: 'VerifiedAt'
        */
-      versionNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DeliverableIssuance';
+    rid: 'ri.Isic7020Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeliverableIssuance = {
+export const Isic7020Receipt = {
   type: 'object',
-  apiName: 'DeliverableIssuance',
+  apiName: 'Isic7020Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeliverableIssuance',
+    rid: 'ri.Isic7020Receipt',
   },
-} satisfies DeliverableIssuance & { internalDoNotUseMetadata: { rid: string } } as DeliverableIssuance;
+} satisfies Isic7020Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7020Receipt;
